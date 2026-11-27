@@ -1,0 +1,29 @@
+# Combined Next.js frontend + API. See deploy/HOSTING.md for split services.
+services:
+  - type: web
+    name: api-planner
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVICE_MODE
+        value: combined
+      - key: REQUIRE_SHARED_DB
+        value: '1'
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: MONGO_URL
+        sync: false
+      - key: VOICE_SERVICE_URL
+        sync: false
+      - key: VOICE_SERVICE_TOKEN
+        sync: false
+      - key: OLLAMA_URL
+        sync: false
+      - key: OLLAMA_API_KEY
+        sync: false
+      - key: OLLAMA_MODEL
+        value: qwen3.5:2b

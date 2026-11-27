@@ -1,0 +1,40 @@
+services:
+  database:
+    image: mongo:8.0.17
+    command: [mongod, --replSet, rs0, --bind_ip_all, --wiredTigerCollectionBlockCompressor, zstd]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: [CMD-SHELL, 'mongosh --quiet --eval "try { rs.status() } catch (e) { rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"database:27017\"}]}) }"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      MONGODB_URI: mongodb://database:27017/api_planner?replicaSet=rs0
+      REQUIRE_SHARED_DB: '1'
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:2b}
+      LLM_CONCURRENCY: '1'
+      LLM_MAX_PENDING: '4'
+      VOICE_SERVICE_URL: ${VOICE_SERVICE_URL:-}
+    ports:
+      - '127.0.0.1:3000:3000'
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      database:
+        condition: service_healthy
+  voice:
+    profiles: [voice]
+    environment:
+      VOICE_REQUIRE_AUTH: '0'
+    build:
+      context: .
+      dockerfile: Dockerfile.voice
+volumes:
+  mongo-data:

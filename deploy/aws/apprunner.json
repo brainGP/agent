@@ -1,0 +1,44 @@
+{
+  "ServiceName": "api-planner",
+  "SourceConfiguration": {
+    "AutoDeploymentsEnabled": false,
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "arn:aws:iam::REPLACE_ACCOUNT:role/REPLACE_ECR_ACCESS_ROLE"
+    },
+    "ImageRepository": {
+      "ImageIdentifier": "REPLACE_ACCOUNT.dkr.ecr.REPLACE_REGION.amazonaws.com/api-planner:REPLACE_TAG",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "3000",
+        "RuntimeEnvironmentVariables": {
+          "NODE_ENV": "production",
+          "SERVICE_MODE": "combined",
+          "REQUIRE_SHARED_DB": "1",
+          "OLLAMA_MODEL": "qwen3.5:2b"
+        },
+        "RuntimeEnvironmentSecrets": {
+          "GOOGLE_CLIENT_ID": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_GOOGLE_CLIENT_ID",
+          "MONGO_URL": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_MONGO_URL",
+          "VOICE_SERVICE_URL": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_VOICE_SERVICE_URL",
+          "VOICE_SERVICE_TOKEN": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_VOICE_SERVICE_TOKEN",
+          "OLLAMA_URL": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_OLLAMA_URL",
+          "OLLAMA_API_KEY": "arn:aws:secretsmanager:REPLACE_REGION:REPLACE_ACCOUNT:secret:REPLACE_OLLAMA_API_KEY"
+        }
+      }
+    }
+  },
+  "InstanceConfiguration": {
+    "Cpu": "1024",
+    "Memory": "2048",
+    "InstanceRoleArn": "arn:aws:iam::REPLACE_ACCOUNT:role/REPLACE_RUNTIME_SECRETS_ROLE"
+  },
+  "HealthCheckConfiguration": {
+    "Protocol": "HTTP",
+    "Path": "/health/ready",
+    "Interval": 10,
+    "Timeout": 5,
+    "HealthyThreshold": 1,
+    "UnhealthyThreshold": 5
+  },
+  "AutoScalingConfigurationArn": "REPLACE_AUTOSCALING_CONFIGURATION_ARN"
+}

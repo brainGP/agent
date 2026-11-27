@@ -1,0 +1,54 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      WORKER_DOMAIN: ${WORKER_DOMAIN:?Set WORKER_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [voice, llm-gateway]
+  voice:
+    build: {context: .., dockerfile: Dockerfile.voice}
+    restart: unless-stopped
+    environment:
+      VOICE_REQUIRE_AUTH: "1"
+      VOICE_SERVICE_TOKEN: ${VOICE_SERVICE_TOKEN:?Set VOICE_SERVICE_TOKEN}
+    expose: ["8080"]
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    restart: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_MAX_QUEUE: "8"
+    volumes: ["ollama-models:/root/.ollama"]
+    expose: ["11434"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  model-init:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    environment: {OLLAMA_HOST: "http://ollama:11434"}
+    entrypoint: ["/bin/ollama"]
+    command: ["pull", "${OLLAMA_MODEL:-qwen3.5:2b}"]
+    volumes: ["ollama-models:/root/.ollama"]
+    depends_on: {ollama: {condition: service_healthy}}
+  llm-gateway:
+    build: {context: .., dockerfile: Dockerfile.llm-gateway}
+    restart: unless-stopped
+    environment:
+      OLLAMA_UPSTREAM: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:2b}
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:?Set OLLAMA_API_KEY}
+    expose: ["8081"]
+    depends_on: {model-init: {condition: service_completed_successfully}}
+volumes:
+  caddy-data:
+  caddy-config:
+  ollama-models:

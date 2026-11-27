@@ -1,0 +1,47 @@
+{
+  "name": "api-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/start.js",
+    "dev": "node scripts/dev.js",
+    "test": "node --test",
+    "setup:voice": "node scripts/setup-voice.js",
+    "prestart": "npm run build",
+    "build": "npm run build --workspace frontend",
+    "pretest": "npm run build && node scripts/compile-ui.mjs",
+    "setup:language": "python3 scripts/setup-language.py",
+    "setup:llm": "node scripts/setup-llm.js",
+    "eval:llm": "node scripts/evaluate-llm.js",
+    "migrate:postgres": "node scripts/migrate-postgres.js",
+    "format:frontend": "prettier --write frontend/src",
+    "test:frontend": "node scripts/compile-ui.mjs && node --test tests/frontend.test.js",
+    "setup:mongodb": "node scripts/setup-mongodb.js",
+    "migrate:mongodb": "node scripts/migrate-mongodb.js",
+    "db:check": "node scripts/check-database.js",
+    "deploy:check": "node scripts/check-deployment.js",
+    "deploy:prepare": "node scripts/prepare-deployment.js",
+    "deploy:bundle": "node scripts/check-vercel-bundle.js",
+    "deploy:smoke": "node scripts/smoke-deployment.js",
+    "start:service": "node scripts/start-service.js",
+    "docs:check": "node scripts/check-docs.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@electric-sql/pglite-socket": "^0.2.20",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "mongodb-memory-server": "^11.3.0",
+    "prettier": "^3.10.1",
+    "yaml": "^2.9.1"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "input": "bi 9 tsagaas biy tamirtai",
+    "canonical": "09:00 цагаас биеийн тамир",
+    "intent": "add"
+  },
+  { "input": "өдрийн хоёр цагт уулзалттай", "canonical": "14:00 цагт уулзалт", "intent": "add" },
+  {
+    "input": "орой долоогоос найм хүртэл дасгал",
+    "canonical": "19:00-20:00 дасгал",
+    "intent": "add"
+  },
+  {
+    "input": "ter ajliig 11 tsagt bolgo",
+    "canonical": "тэр ажлыг 11 цагт болго",
+    "intent": "update"
+  },
+  {
+    "input": "эхний ажлын хугацааг хагас цаг болго",
+    "canonical": "эхний ажлын хугацааг 30 минут болго",
+    "intent": "update"
+  },
+  {
+    "input": "matematikiig hasaarai",
+    "canonical": "математикийн хичээлийг хас",
+    "intent": "remove"
+  },
+  { "input": "suuliin ajil duuslaa", "canonical": "сүүлийн ажил дууссан", "intent": "complete" },
+  { "input": "huvaariig haruul", "canonical": "хуваарь харуул", "intent": "query" },
+  {
+    "input": "Би сүндэрт хайр бай, сайн уу миний хайраа.",
+    "canonical": "",
+    "intent": "social",
+    "count": 0
+  },
+  { "input": "sain uu minii naiz", "canonical": "", "intent": "greeting", "count": 0 },
+  { "input": "Маш их баярлалаа!", "canonical": "", "intent": "gratitude", "count": 0 },
+  {
+    "input": "Сайн уу! 10 цагт ном уншина. 11 цагт багш руу залгана.",
+    "canonical": "10:00 цагт ном унших; 11:00 цагт багш руу залгах",
+    "intent": "add",
+    "starts": [600, 660]
+  },
+  {
+    "input": "1. 9 цагт хичээл давтах 45 минут\n2. 10:30 цагт төслийн тайлан бичих 1 цаг\n3. 13 цагт Сүндэртэй уулзах",
+    "canonical": "09:00 цагт хичээл давтах 45 минут; 10:30 цагт төслийн тайлан бичих 60 минут; 13:00 цагт Сүндэртэй уулзах",
+    "intent": "add",
+    "starts": [540, 630, 780]
+  },
+  {
+    "input": "10 tsagt nom unshih, 11t bagsh ruu zalgah",
+    "canonical": "10:00 цагт ном унших; 11:00 цагт багш руу залгах",
+    "intent": "add",
+    "starts": [600, 660]
+  },
+  {
+    "input": "9 цагт хичээл давтана 30 минут мөн 10 цагт дасгал хийнэ 20 минут",
+    "canonical": "09:00 цагт хичээл давтах 30 минут; 10:00 цагт дасгал хийх 20 минут",
+    "intent": "add",
+    "starts": [540, 600]
+  },
+  {
+    "input": "9:30 цагт тайлан бичих 1.5 цаг. 13 цагт багш руу залгах.",
+    "canonical": "09:30 цагт тайлан бичих 90 минут; 13:00 цагт багш руу залгах",
+    "intent": "add",
+    "starts": [570, 780]
+  },
+  {
+    "input": "эдгээрийг хуваарьт нэмээрэй. 10 цагт фитнес явах. 12 цагт ном унших.",
+    "canonical": "10:00 цагт фитнес явах; 12:00 цагт ном унших",
+    "intent": "add",
+    "starts": [600, 720]
+  },
+  {
+    "input": "10 цагт фитнес явах",
+    "canonical": "10:00 цагт фитнес явах",
+    "intent": "add",
+    "starts": [600]
+  },
+  {
+    "input": "9 цагт ном унших 40 минут. 10 цагт хоол идэх 20 минут. 11 цагт багш руу залгах.",
+    "canonical": "09:00 цагт ном унших 40 минут; 10:00 цагт хоол идэх 20 минут; 11:00 цагт багш руу залгах",
+    "intent": "add",
+    "starts": [540, 600, 660]
+  },
+  {
+    "input": "12 tsagaas show nevtruuleg uzne",
+    "canonical": "12:00 цагаас шоу нэвтрүүлэг үзэх",
+    "intent": "add",
+    "starts": [720]
+  },
+  {
+    "input": "14 tsagas usee tsasuulna",
+    "canonical": "14:00 цагаас үсээ засуулах",
+    "intent": "add",
+    "starts": [840]
+  },
+  {
+    "input": "10 tsagt budaa agshaana, 11t shurshuurt orno",
+    "canonical": "10:00 цагт будаа агшаах; 11:00 цагт шүршүүрт орох",
+    "intent": "add",
+    "starts": [600, 660]
+  },
+  {
+    "input": "10 tsagt tailan ilgeene, 11t tulburoo tulnu",
+    "canonical": "10:00 цагт тайлан илгээх; 11:00 цагт төлбөрөө төлөх",
+    "intent": "add",
+    "starts": [600, 660]
+  },
+  {
+    "input": "10 tsagt huuhdee tsetserlegt hurgene",
+    "canonical": "10:00 цагт хүүхдээ цэцэрлэгт хүргэх",
+    "intent": "add",
+    "starts": [600]
+  },
+  {
+    "input": "10 tsagt neвtruuleg uzne",
+    "canonical": "10:00 цагт нэвтрүүлэг үзэх",
+    "intent": "add",
+    "starts": [600]
+  }
+]

@@ -1,0 +1,16 @@
+FROM python:3.11-slim AS model-build
+WORKDIR /app
+COPY backend/voice ./backend/voice
+RUN pip install --no-cache-dir -r backend/voice/requirements.txt && pip install --no-cache-dir 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r backend/voice/requirements-model.txt
+RUN python backend/voice/transcribe.py --prepare
+
+FROM python:3.11-slim
+WORKDIR /app
+COPY backend/voice/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && useradd -m voice
+COPY backend/voice ./backend/voice
+COPY --from=model-build /app/backend/data/whisper-model ./backend/data/whisper-model
+ENV HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 VOICE_REQUIRE_AUTH=1
+USER voice
+EXPOSE 8080
+CMD ["python","backend/voice/worker.py"]

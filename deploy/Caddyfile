@@ -1,0 +1,16 @@
+{
+  email {$ACME_EMAIL}
+}
+{$WORKER_DOMAIN} {
+  header -Server
+  request_body {
+    max_size 5MB
+  }
+  handle_path /voice/* {
+    reverse_proxy voice:8080
+  }
+  handle_path /llm/* {
+    reverse_proxy llm-gateway:8081
+  }
+  respond "Not found" 404
+}
